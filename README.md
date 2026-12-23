@@ -119,3 +119,23 @@ The model produces estimated churn probabilities based on historical data. Predi
 ## Author
 
 AI/ML Project – Customer Churn Prediction System
+
+## Application Screenshots
+
+### 1. Customer Information Input Form — Screenshot 1
+
+![Customer Input Screenshot 1](screenshots/1app_input.png)
+
+### 2. Customer Information Input Form — Screenshot 2
+
+![Customer Input Screenshot 2](screenshots/2app_input.png)
+
+### 3. High Churn Probability Prediction
+
+![High Churn Prediction](screenshots/high_churn_prediction.png)
+
+### 4. Low Churn Probability Prediction
+
+![Low Churn Prediction](screenshots/low_churn_prediction.png)
+
+**Live Application:** [Customer Churn Prediction System](https://ai-powered-customer-churn-prediction-namfkknzswkqryrpvnjhxh.streamlit.app/)
