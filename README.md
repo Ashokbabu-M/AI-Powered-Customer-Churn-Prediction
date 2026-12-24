@@ -199,13 +199,22 @@ git clone https://github.com/Ashokbabu-M/AI-Powered-Customer-Churn-Prediction.gi
 cd AI-Powered-Customer-Churn-Prediction
 ```
 
-### Step 3: Install dependencies
+### Step 3: Create and activate a virtual environment
+
+**Windows:**
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### Step 4: Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### Step 4: Run the Streamlit application
+### Step 5: Run the Streamlit application
 
 ```bash
 python -m streamlit run app.py
@@ -217,7 +226,7 @@ The application will be available at:
 http://localhost:8501
 ```
 
-Ensure that the trained model is available at:
+**Note:** Ensure that the trained model is available at:
 
 ```text
 models/customer_churn_model.pkl
