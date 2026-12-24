@@ -185,6 +185,18 @@ st.caption(
     "Total Charges should reflect the customer's actual billing history."
 )
 
+# Billing validation
+if tenure == 0 and total_charges > 0:
+    st.warning(
+        "A customer with 0 months of tenure would normally "
+        "have 0 total charges. Please verify the values."
+    )
+
+elif total_charges > (monthly_charges * tenure):
+    st.warning(
+        "Total Charges appear unusually high compared with "
+        "Monthly Charges and Tenure. Please verify the values."
+    )
 
 # 5. Prediction button
 submitted = st.button(
