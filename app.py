@@ -15,6 +15,7 @@ st.set_page_config(
 def load_model():
     return joblib.load("models/customer_churn_model.pkl")
 
+
 model = load_model()
 
 # Application heading
@@ -28,147 +29,171 @@ st.divider()
 
 st.header("Enter Customer Information")
 
-with st.form("customer_form"):
+# 1. Personal information
+st.subheader("1. Personal Information")
 
-    # 1. Personal information
-    st.subheader("1. Personal Information")
+col1, col2 = st.columns(2)
 
-    col1, col2 = st.columns(2)
+with col1:
+    gender = st.selectbox("Gender", ["Female", "Male"])
 
-    with col1:
-        gender = st.selectbox("Gender", ["Female", "Male"])
-        senior_citizen = st.selectbox(
-            "Senior Citizen", [0, 1],
-            format_func=lambda x: "Yes" if x == 1 else "No"
-        )
-
-    with col2:
-        partner = st.selectbox("Partner", ["Yes", "No"])
-        dependents = st.selectbox("Dependents", ["Yes", "No"])
-
-    # 2. Account information
-    st.subheader("2. Account Information")
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        tenure = st.number_input(
-            "Tenure (Months)",
-            min_value=0,
-            max_value=72,
-            value=12,
-            step=1
-        )
-
-        contract = st.selectbox(
-            "Contract",
-            ["Month-to-month", "One year", "Two year"]
-        )
-
-    with col2:
-        paperless_billing = st.selectbox(
-            "Paperless Billing", ["Yes", "No"]
-        )
-
-        payment_method = st.selectbox(
-            "Payment Method",
-            [
-                "Electronic check",
-                "Mailed check",
-                "Bank transfer (automatic)",
-                "Credit card (automatic)"
-            ]
-        )
-
-    # 3. Services and subscriptions
-    st.subheader("3. Services and Subscriptions")
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        phone_service = st.selectbox(
-            "Phone Service", ["Yes", "No"]
-        )
-
-        multiple_lines = st.selectbox(
-            "Multiple Lines",
-            ["No", "Yes", "No phone service"]
-        )
-
-        internet_service = st.selectbox(
-            "Internet Service",
-            ["DSL", "Fiber optic", "No"]
-        )
-
-        if internet_service == "No":
-            online_security = "No internet service"
-            online_backup = "No internet service"
-        else:
-            online_security = st.selectbox(
-                "Online Security", ["Yes", "No"]
-            )
-
-            online_backup = st.selectbox(
-                "Online Backup", ["Yes", "No"]
-            )
-
-    with col2:
-        if internet_service == "No":
-            device_protection = "No internet service"
-            tech_support = "No internet service"
-            streaming_tv = "No internet service"
-            streaming_movies = "No internet service"
-        else:
-            device_protection = st.selectbox(
-                "Device Protection", ["Yes", "No"]
-            )
-
-            tech_support = st.selectbox(
-                "Tech Support", ["Yes", "No"]
-            )
-
-            streaming_tv = st.selectbox(
-                "Streaming TV", ["Yes", "No"]
-            )
-
-            streaming_movies = st.selectbox(
-                "Streaming Movies", ["Yes", "No"]
-            )
-
-    # 4. Billing information
-    st.subheader("4. Billing Information")
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-        monthly_charges = st.number_input(
-            "Monthly Charges ($)",
-            min_value=0.0,
-            max_value=200.0,
-            value=65.50,
-            step=1.0
-        )
-
-    with col2:
-        total_charges = st.number_input(
-            "Total Charges ($)",
-            min_value=0.0,
-            max_value=10000.0,
-            value=786.0,
-            step=1.0
-        )
-
-    st.caption(
-        "Enter realistic customer account details. "
-        "Total Charges should reflect the customer's actual billing history."
+    senior_citizen = st.selectbox(
+        "Senior Citizen",
+        [0, 1],
+        format_func=lambda x: "Yes" if x == 1 else "No"
     )
 
-    submitted = st.form_submit_button(
-        "Predict Customer Churn",
-        use_container_width=True
+with col2:
+    partner = st.selectbox("Partner", ["Yes", "No"])
+    dependents = st.selectbox("Dependents", ["Yes", "No"])
+
+
+# 2. Account information
+st.subheader("2. Account Information")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    tenure = st.number_input(
+        "Tenure (Months)",
+        min_value=0,
+        max_value=72,
+        value=12,
+        step=1
     )
 
-# 5. Prediction
+    contract = st.selectbox(
+        "Contract",
+        ["Month-to-month", "One year", "Two year"]
+    )
+
+with col2:
+    paperless_billing = st.selectbox(
+        "Paperless Billing",
+        ["Yes", "No"]
+    )
+
+    payment_method = st.selectbox(
+        "Payment Method",
+        [
+            "Electronic check",
+            "Mailed check",
+            "Bank transfer (automatic)",
+            "Credit card (automatic)"
+        ]
+    )
+
+
+# 3. Services and subscriptions
+st.subheader("3. Services and Subscriptions")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    phone_service = st.selectbox(
+        "Phone Service",
+        ["Yes", "No"]
+    )
+
+    multiple_lines = st.selectbox(
+        "Multiple Lines",
+        ["No", "Yes", "No phone service"]
+    )
+
+    internet_service = st.selectbox(
+        "Internet Service",
+        ["DSL", "Fiber optic", "No"]
+    )
+
+with col2:
+    if internet_service == "No":
+        st.info(
+            "Internet-dependent services are automatically set "
+            "to 'No internet service'."
+        )
+
+# Set internet-dependent feature values
+if internet_service == "No":
+    online_security = "No internet service"
+    online_backup = "No internet service"
+    device_protection = "No internet service"
+    tech_support = "No internet service"
+    streaming_tv = "No internet service"
+    streaming_movies = "No internet service"
+
+else:
+    col1, col2 = st.columns(2)
+
+    with col1:
+        online_security = st.selectbox(
+            "Online Security",
+            ["Yes", "No"]
+        )
+
+        online_backup = st.selectbox(
+            "Online Backup",
+            ["Yes", "No"]
+        )
+
+        device_protection = st.selectbox(
+            "Device Protection",
+            ["Yes", "No"]
+        )
+
+    with col2:
+        tech_support = st.selectbox(
+            "Tech Support",
+            ["Yes", "No"]
+        )
+
+        streaming_tv = st.selectbox(
+            "Streaming TV",
+            ["Yes", "No"]
+        )
+
+        streaming_movies = st.selectbox(
+            "Streaming Movies",
+            ["Yes", "No"]
+        )
+
+
+# 4. Billing information
+st.subheader("4. Billing Information")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    monthly_charges = st.number_input(
+        "Monthly Charges ($)",
+        min_value=0.0,
+        max_value=200.0,
+        value=65.50,
+        step=1.0
+    )
+
+with col2:
+    total_charges = st.number_input(
+        "Total Charges ($)",
+        min_value=0.0,
+        max_value=10000.0,
+        value=786.0,
+        step=1.0
+    )
+
+st.caption(
+    "Enter realistic customer account details. "
+    "Total Charges should reflect the customer's actual billing history."
+)
+
+
+# 5. Prediction button
+submitted = st.button(
+    "Predict Customer Churn",
+    use_container_width=True
+)
+
+
+# 6. Prediction
 if submitted:
 
     customer_input = {
