@@ -1,10 +1,8 @@
 # AI-Powered Customer Churn Prediction System
 
-An end-to-end Machine Learning project that predicts customer churn using the IBM Telco Customer Churn dataset and an interactive Streamlit web application.
+An end-to-end Machine Learning project that analyzes customer data, predicts customer churn, compares classification models, and delivers predictions through an interactive Streamlit web application.
 
-[![Python](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
-[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-orange)](https://scikit-learn.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Deployed-red)](https://streamlit.io/)
+**Technologies:** Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Streamlit.
 
 **Live Application:** [Launch Customer Churn Prediction App](https://ai-powered-customer-churn-prediction-namfkknzswkqryrpvnjhxh.streamlit.app/)
 
@@ -14,11 +12,11 @@ An end-to-end Machine Learning project that predicts customer churn using the IB
 
 Customer churn occurs when customers discontinue a company's products or services.
 
-Identifying customers who are likely to leave can help businesses understand customer behavior and develop effective retention strategies.
+Identifying customers who are likely to leave helps businesses understand customer behavior and develop effective customer retention strategies.
 
-This project uses supervised machine learning classification techniques to predict whether a customer is likely to churn based on demographic, account, service, and billing information.
+This project implements a supervised machine learning classification pipeline using the IBM Telco Customer Churn dataset. It includes data cleaning, exploratory data analysis, feature preprocessing, model training, evaluation, and feature importance analysis.
 
-The trained model is integrated into an interactive Streamlit application that provides churn predictions and estimated churn probabilities.
+The selected Balanced Logistic Regression model is integrated into an interactive Streamlit application to generate customer churn predictions and estimated churn probabilities.
 
 ## 2. Project Objectives
 
@@ -36,12 +34,13 @@ The trained model is integrated into an interactive Streamlit application that p
 
 **Source:** [IBM Telco Customer Churn – GitHub](https://github.com/IBM/telco-customer-churn-on-icp4d)
 
-Dataset characteristics:
+**Dataset characteristics:**
 
 - 7,043 customer records.
 - 21 original columns.
 - 19 input features used for model prediction.
 - Binary target variable: Churn (Yes/No).
+- 11 blank `TotalCharges` values handled during preprocessing.
 
 The dataset contains customer demographic, account, service subscription, and billing information.
 
