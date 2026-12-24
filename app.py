@@ -251,10 +251,14 @@ if submitted:
         columns=model.feature_names_in_
     )
 
+    # Predict customer churn
     prediction = int(model.predict(customer_data)[0])
 
+    # Get the probability corresponding to the churn class (1)
+    churn_class_index = list(model.classes_).index(1)
+
     churn_probability = float(
-        model.predict_proba(customer_data)[0][1]
+        model.predict_proba(customer_data)[0][churn_class_index]
     )
 
     st.divider()
