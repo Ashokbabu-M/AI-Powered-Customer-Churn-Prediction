@@ -98,6 +98,10 @@ Higher recall helps identify more customers who may churn, which is useful when 
 
 However, this comes with lower precision and more false-positive predictions. The model selection therefore prioritizes churn detection while acknowledging this trade-off.
 
+Confusion Matrix Interpretation
+
+The selected model identified 293 out of 374 actual churn customers in the test dataset, while producing 288 false-positive predictions. This highlights the trade-off between identifying more potential churners and avoiding unnecessary retention interventions.
+
 ## 7. Feature Importance Analysis
 
 Permutation Importance was used to examine how individual input features influence the model's predictive performance.
