@@ -89,40 +89,51 @@ with st.form("customer_form"):
         phone_service = st.selectbox(
             "Phone Service", ["Yes", "No"]
         )
+
         multiple_lines = st.selectbox(
             "Multiple Lines",
             ["No", "Yes", "No phone service"]
         )
+
         internet_service = st.selectbox(
             "Internet Service",
             ["DSL", "Fiber optic", "No"]
         )
-        online_security = st.selectbox(
-            "Online Security",
-            ["Yes", "No", "No internet service"]
-        )
-        online_backup = st.selectbox(
-            "Online Backup",
-            ["Yes", "No", "No internet service"]
-        )
+
+        if internet_service == "No":
+            online_security = "No internet service"
+            online_backup = "No internet service"
+        else:
+            online_security = st.selectbox(
+                "Online Security", ["Yes", "No"]
+            )
+
+            online_backup = st.selectbox(
+                "Online Backup", ["Yes", "No"]
+            )
 
     with col2:
-        device_protection = st.selectbox(
-            "Device Protection",
-            ["Yes", "No", "No internet service"]
-        )
-        tech_support = st.selectbox(
-            "Tech Support",
-            ["Yes", "No", "No internet service"]
-        )
-        streaming_tv = st.selectbox(
-            "Streaming TV",
-            ["Yes", "No", "No internet service"]
-        )
-        streaming_movies = st.selectbox(
-            "Streaming Movies",
-            ["Yes", "No", "No internet service"]
-        )
+        if internet_service == "No":
+            device_protection = "No internet service"
+            tech_support = "No internet service"
+            streaming_tv = "No internet service"
+            streaming_movies = "No internet service"
+        else:
+            device_protection = st.selectbox(
+                "Device Protection", ["Yes", "No"]
+            )
+
+            tech_support = st.selectbox(
+                "Tech Support", ["Yes", "No"]
+            )
+
+            streaming_tv = st.selectbox(
+                "Streaming TV", ["Yes", "No"]
+            )
+
+            streaming_movies = st.selectbox(
+                "Streaming Movies", ["Yes", "No"]
+            )
 
     # 4. Billing information
     st.subheader("4. Billing Information")
