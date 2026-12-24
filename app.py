@@ -10,10 +10,25 @@ st.set_page_config(
     layout="wide"
 )
 
-# Load trained model
+# Load trained model with error handling
 @st.cache_resource
 def load_model():
-    return joblib.load("models/customer_churn_model.pkl")
+    try:
+        return joblib.load("models/customer_churn_model.pkl")
+
+    except FileNotFoundError:
+        st.error(
+            "Model file not found. Please check the models folder "
+            "and ensure customer_churn_model.pkl is available."
+        )
+        st.stop()
+
+    except Exception:
+        st.error(
+            "Unable to load the trained model. Please verify the "
+            "model file and the required library versions."
+        )
+        st.stop()
 
 
 model = load_model()
