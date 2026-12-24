@@ -65,7 +65,7 @@ The original dataset is not included in this repository. Download it from the IB
 1. Dataset loading and understanding.
 2. Data cleaning and handling missing values.
 3. Exploratory Data Analysis.
-4. Feature selection and preprocessing.
+4. Feature preparation and preprocessing.
 5. Train-test splitting.
 6. Model development and training.
 7. Model evaluation and comparison.
@@ -98,7 +98,7 @@ Higher recall helps identify more customers who may churn, which is useful when 
 
 However, this comes with lower precision and more false-positive predictions. The model selection therefore prioritizes churn detection while acknowledging this trade-off.
 
-Confusion Matrix Interpretation
+#### Confusion Matrix Interpretation
 
 The selected model identified 293 out of 374 actual churn customers in the test dataset, while producing 288 false-positive predictions. This highlights the trade-off between identifying more potential churners and avoiding unnecessary retention interventions.
 
