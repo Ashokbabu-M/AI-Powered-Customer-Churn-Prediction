@@ -1,70 +1,155 @@
 # AI-Powered Customer Churn Prediction System
 
-An end-to-end machine learning application that predicts customer churn using customer demographic, account, service, and billing information.
+An end-to-end Machine Learning project that predicts customer churn using the IBM Telco Customer Churn dataset and an interactive Streamlit web application.
 
-## Project Overview
+[![Python](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-orange)](https://scikit-learn.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Deployed-red)](https://streamlit.io/)
 
-Customer churn occurs when customers discontinue a company's services. Identifying customers who are likely to leave helps businesses develop better customer retention strategies.
+**Live Application:** [Launch Customer Churn Prediction App](https://ai-powered-customer-churn-prediction-namfkknzswkqryrpvnjhxh.streamlit.app/)
 
-This project uses supervised machine learning to estimate customer churn probability and presents predictions through an interactive Streamlit application.
+---
 
-## Key Features
+## 1. Project Overview
 
-- Customer data preprocessing and exploratory data analysis.
-- Logistic Regression and Random Forest model comparison.
-- Class imbalance handling using balanced Logistic Regression.
-- Model evaluation using Accuracy, Precision, Recall, and F1-score.
-- Permutation-based feature importance analysis.
-- Interactive Streamlit prediction interface.
-- Customer churn probability estimation.
+Customer churn occurs when customers discontinue a company's products or services.
 
-## Technology Stack
+Identifying customers who are likely to leave can help businesses understand customer behavior and develop effective retention strategies.
 
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- Matplotlib and Seaborn
-- Streamlit
-- Joblib
-- Google Colab
+This project uses supervised machine learning classification techniques to predict whether a customer is likely to churn based on demographic, account, service, and billing information.
 
-## Machine Learning Approach
+The trained model is integrated into an interactive Streamlit application that provides churn predictions and estimated churn probabilities.
 
-The project uses the IBM Telco Customer Churn dataset.
+## 2. Project Objectives
 
-The workflow includes:
-1. Data understanding and cleaning.
-2. Exploratory data analysis.
-3. Feature preparation and encoding.
-4. Train-test splitting.
-5. Model training and comparison.
-6. Evaluation and feature importance analysis.
-7. Model saving and prediction.
+- Understand and analyze customer churn data.
+- Clean and preprocess real-world customer data.
+- Perform Exploratory Data Analysis (EDA).
+- Train and compare multiple machine learning classification models.
+- Evaluate models using appropriate performance metrics.
+- Identify influential features using permutation importance.
+- Deploy the selected model through an interactive web application.
 
-The final model uses **Balanced Logistic Regression** to give greater importance to identifying customers who may churn.
+## 3. Dataset
 
-## Model Evaluation
+**Dataset:** IBM Telco Customer Churn
 
-Results on the held-out test dataset:
+**Source:** [IBM Telco Customer Churn – GitHub](https://github.com/IBM/telco-customer-churn-on-icp4d)
 
-| Metric | Logistic Regression | Random Forest | Balanced Logistic Regression |
+Dataset characteristics:
+
+- 7,043 customer records.
+- 21 original columns.
+- 19 input features used for model prediction.
+- Binary target variable: Churn (Yes/No).
+
+The dataset contains customer demographic, account, service subscription, and billing information.
+
+The original dataset is not included in this repository. Download it from the IBM source repository.
+
+## 4. Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn |
+| Model Persistence | Joblib |
+| Web Application | Streamlit |
+| Development Environment | Google Colab, VS Code |
+| Version Control | Git, GitHub |
+| Deployment | Streamlit Community Cloud |
+
+## 5. Machine Learning Workflow
+
+1. Dataset loading and understanding.
+2. Data cleaning and handling missing values.
+3. Exploratory Data Analysis.
+4. Feature selection and preprocessing.
+5. Train-test splitting.
+6. Model development and training.
+7. Model evaluation and comparison.
+8. Feature importance analysis.
+9. Final model selection and saving.
+10. Model integration into the Streamlit application.
+
+### Models Evaluated
+
+- Logistic Regression
+- Random Forest Classifier
+- Balanced Logistic Regression (class-weighted)
+
+## 6. Model Evaluation
+
+The models were evaluated using a held-out test dataset.
+
+| Evaluation Metric | Logistic Regression | Random Forest | Balanced Logistic Regression |
 |---|---:|---:|---:|
 | Accuracy | 80.55% | 78.21% | 73.81% |
 | Precision | 65.72% | 61.43% | 50.43% |
 | Recall | 55.88% | 48.13% | 78.34% |
 | F1-score | 60.40% | 53.97% | 61.36% |
 
-Balanced Logistic Regression achieved the highest recall and F1-score among the three evaluated models.
+### Final Model Selection
 
-## Dataset
+Balanced Logistic Regression was selected as the final model because it achieved the highest recall (78.34%) and F1-score (61.36%) among the three evaluated models.
 
-Source: IBM Telco Customer Churn dataset.
+Higher recall helps identify more customers who may churn, which is useful when prioritizing customer retention efforts.
 
-[IBM Dataset Repository](https://github.com/IBM/telco-customer-churn-on-icp4d)
+However, this comes with lower precision and more false-positive predictions. The model selection therefore prioritizes churn detection while acknowledging this trade-off.
 
-The dataset contains 7,043 customer records and 21 columns.
+## 7. Feature Importance Analysis
 
-## Project Structure
+Permutation Importance was used to examine how individual input features influence the model's predictive performance.
+
+The most influential features in the evaluation were:
+
+1. Tenure
+2. Contract
+3. Monthly Charges
+4. Internet Service
+
+Feature importance indicates model dependence on the evaluation dataset; it does not establish causal relationships with customer churn.
+
+## 8. Streamlit Application
+
+The trained model is integrated into an interactive Streamlit application.
+
+### Application Features
+
+- Customer demographic information input.
+- Account and contract information input.
+- Internet and phone service details.
+- Billing information input.
+- Conditional display of internet-dependent service fields.
+- Customer churn prediction.
+- Estimated churn probability.
+- Input validation and prediction disclaimer.
+
+### Live Application
+
+[Open the Customer Churn Prediction Application](https://ai-powered-customer-churn-prediction-namfkknzswkqryrpvnjhxh.streamlit.app/)
+
+## 9. Application Screenshots
+
+### Customer Information Input – Part 1
+
+![Customer Information Input 1](screenshots/1app_input.png)
+
+### Customer Information Input – Part 2
+
+![Customer Information Input 2](screenshots/2app_input.png)
+
+### High Churn Probability Prediction
+
+![High Churn Prediction](screenshots/high_churn_prediction.png)
+
+### Low Churn Probability Prediction
+
+![Low Churn Prediction](screenshots/low_churn_prediction.png)
+
+## 10. Project Structure
 
 ```text
 Customer-Churn-Prediction/
@@ -74,23 +159,50 @@ Customer-Churn-Prediction/
 ├── README.md
 ├── .gitignore
 │
-├── data/
 ├── models/
 │   └── customer_churn_model.pkl
+│
 ├── notebooks/
+│   └── Customer_Churn_Prediction.ipynb
+│
 ├── reports/
+│   └── EDA visualizations
+│
+├── screenshots/
+│   ├── 1app_input.png
+│   ├── 2app_input.png
+│   ├── high_churn_prediction.png
+│   └── low_churn_prediction.png
+│
 └── src/
+    ├── 01_data_understanding.py
+    ├── 02_exploratory_data_analysis.py
+    └── 03_data_preprocessing.py
 ```
 
-## Run the Application
+The original dataset is maintained separately and excluded from version control.
 
-Install the required dependencies:
+## 11. Run the Application Locally
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/Ashokbabu-M/AI-Powered-Customer-Churn-Prediction.git
+```
+
+### Step 2: Navigate to the project directory
+
+```bash
+cd AI-Powered-Customer-Churn-Prediction
+```
+
+### Step 3: Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Run the Streamlit application:
+### Step 4: Run the Streamlit application
 
 ```bash
 python -m streamlit run app.py
@@ -102,40 +214,35 @@ The application will be available at:
 http://localhost:8501
 ```
 
-The saved model must be available at the path expected by the application.
+Ensure that the trained model is available at:
 
-## Important Note
+```text
+models/customer_churn_model.pkl
+```
 
-The model produces estimated churn probabilities based on historical data. Predictions are not guarantees of future customer behavior.
+## 12. Future Improvements
 
-## Future Improvements
-
-- Hyperparameter tuning and threshold optimization.
+- Hyperparameter optimization and decision-threshold tuning.
+- Probability calibration and further model validation.
 - Model explainability using SHAP.
 - Improved customer retention recommendations.
-- Additional model validation and monitoring.
-- Cloud deployment.
+- Model monitoring and performance tracking.
 
-## Author
+## 13. Limitations
+
+- Predictions are based on the patterns present in the IBM Telco dataset.
+- Model performance may differ on new customer populations.
+- Churn probabilities are estimates, not guarantees of future customer behavior.
+- The selected model prioritizes recall, which results in additional false-positive predictions.
+
+## 14. Author
+
+**Ashokbabu M.**
 
 AI/ML Project – Customer Churn Prediction System
 
-## Application Screenshots
+[GitHub Profile](https://github.com/Ashokbabu-M)
 
-### 1. Customer Information Input Form — Screenshot 1
+---
 
-![Customer Input Screenshot 1](screenshots/1app_input.png)
-
-### 2. Customer Information Input Form — Screenshot 2
-
-![Customer Input Screenshot 2](screenshots/2app_input.png)
-
-### 3. High Churn Probability Prediction
-
-![High Churn Prediction](screenshots/high_churn_prediction.png)
-
-### 4. Low Churn Probability Prediction
-
-![Low Churn Prediction](screenshots/low_churn_prediction.png)
-
-**Live Application:** [Customer Churn Prediction System](https://ai-powered-customer-churn-prediction-namfkknzswkqryrpvnjhxh.streamlit.app/)
+**Project Status:** Machine Learning model developed, integrated into a Streamlit application, and deployed using Streamlit Community Cloud.
