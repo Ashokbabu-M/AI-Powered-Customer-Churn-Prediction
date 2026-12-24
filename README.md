@@ -135,11 +135,11 @@ The trained model is integrated into an interactive Streamlit application.
 
 ### Customer Information Input – Part 1
 
-![Customer Information Input 1](screenshots/1app_input.png)
+![Customer Information Input Part 1](screenshots/1app_input.png)
 
 ### Customer Information Input – Part 2
 
-![Customer Information Input 2](screenshots/2app_input.png)
+![Customer Information Input Part 2](screenshots/2app_input.png)
 
 ### High Churn Probability Prediction
 
