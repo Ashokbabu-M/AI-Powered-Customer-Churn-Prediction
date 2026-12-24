@@ -184,7 +184,6 @@ Customer-Churn-Prediction/
 ```
 
 The original dataset is maintained separately and excluded from version control.
-
 ## 11. Run the Application Locally
 
 ### Step 1: Clone the repository
@@ -231,7 +230,6 @@ http://localhost:8501
 ```text
 models/customer_churn_model.pkl
 ```
-
 ## 12. Future Improvements
 
 - Hyperparameter optimization and decision-threshold tuning.
